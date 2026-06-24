@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UNO</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+
+  <div id="menu-screen" class="screen active">
+    <div class="logo-block">
+      <span class="logo-text">UNO</span>
+      <span class="logo-sub">Card Game</span>
+    </div>
+    <div class="menu-btns">
+      <button class="btn btn-play" onclick="showSetup()">START GAME</button>
+      <button class="btn btn-dark" onclick="showScreen('rules-screen')">HOW TO PLAY</button>
+    </div>
+  </div>
+
+  <div id="setup-screen" class="screen">
+    <div class="screen-header">
+      <span class="logo-text small">UNO</span>
+      <span class="screen-title">Setup</span>
+    </div>
+    <div class="panel">
+      <label class="panel-label">Players</label>
+      <div class="count-ctrl">
+        <button onclick="changeCount(-1)">−</button>
+        <span id="player-count-disp">2</span>
+        <button onclick="changeCount(1)">+</button>
+        <span class="hint">2 – 6</span>
+      </div>
+    </div>
+    <div class="panel">
+      <label class="panel-label">Names</label>
+      <div id="player-inputs"></div>
+    </div>
+    <div class="row-btns">
+      <button class="btn btn-dark" onclick="showScreen('menu-screen')">Back</button>
+      <button class="btn btn-play" onclick="startGame()">Play</button>
+    </div>
+  </div>
+
+  <!-- GAME -->
+  <div id="game-screen" class="screen">
+    <div class="top-bar">
+      <div class="turn-block">
+        <span class="turn-label">Turn</span>
+        <span class="turn-name" id="turn-name">Player 1</span>
+      </div>
+      <div class="status-right">
+        <span id="direction-arrow" class="dir-arrow">→</span>
+        <div id="color-indicator" class="color-dot"></div>
+      </div>
+    </div>
+
+    <div class="opponents-area" id="opponents-area"></div>
+
+    <div class="table-area">
+      <div class="pile">
+        <div class="deck-card" id="deck-btn" onclick="drawCard()">
+          <span>DRAW</span>
+        </div>
+        <span class="pile-label">Deck</span>
+      </div>
+      <div class="pile">
+        <div id="discard-display"></div>
+        <span class="pile-label">Discard</span>
+      </div>
+    </div>
+
+    <div class="msg-box" id="msg-box">Your turn!</div>
+
+    <div class="hand-area">
+      <span class="hand-label" id="hand-label">Your Hand</span>
+      <div class="hand-cards" id="hand-cards"></div>
+    </div>
+
+    <div class="action-bar">
+      <button class="btn btn-dark btn-sm" onclick="showScreen('menu-screen')">Quit</button>
+    </div>
+  </div>
+
+  <!-- WIN -->
+  <div id="win-screen" class="screen">
+    <div class="win-icon">🏆</div>
+    <div class="win-name" id="win-name"></div>
+    <div class="win-sub">wins!</div>
+    <button class="btn btn-play" onclick="showSetup()">Play Again</button>
+    <button class="btn btn-dark" onclick="showScreen('menu-screen')">Menu</button>
+  </div>
+
+  <!-- RULES -->
+  <div id="rules-screen" class="screen">
+    <div class="screen-header">
+      <span class="logo-text small">UNO</span>
+      <span class="screen-title">Rules</span>
+    </div>
+    <ul class="rules-list">
+      <li>Match the top discard by <b>color</b> or <b>number</b>. First to empty their hand wins.</li>
+      <li><b>Skip (⊘)</b> — next player loses their turn.</li>
+      <li><b>Reverse (⇌)</b> — play direction flips.</li>
+      <li><b>Draw Two (+2)</b> — next player draws 2 and loses their turn.</li>
+      <li><b>Wild (★)</b> — play anytime, choose any color.</li>
+      <li><b>Wild Draw 4 (+4)</b> — next player draws 4 and loses their turn.</li>
+      <li>If you can't play, draw one card. If playable, you may play it immediately.</li>
+    </ul>
+    <div class="color-chips">
+      <span class="chip red">Red</span>
+      <span class="chip green">Green</span>
+      <span class="chip yellow">Yellow</span>
+      <span class="chip blue">Blue</span>
+    </div>
+    <button class="btn btn-dark" onclick="showScreen('menu-screen')">Back</button>
+  </div>
+
+</div>
+
+<div id="overlay"></div>
+<div id="color-picker">
+  <p>Choose a color</p>
+  <div class="color-grid">
+    <div class="cp-btn red"   onclick="pickColor('red')">Red</div>
+    <div class="cp-btn green" onclick="pickColor('green')">Green</div>
+    <div class="cp-btn yellow" onclick="pickColor('yellow')">Yellow</div>
+    <div class="cp-btn blue"  onclick="pickColor('blue')">Blue</div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
